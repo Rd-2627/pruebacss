@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="es">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Laboratorio CSS3</title><style>* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, sans-serif; background: #eef2f7; color: #17233c; line-height: 1.5; }
+header { background: #17233c; color: white; text-align: center; padding: 48px 20px; }
+h1 { font-size: clamp(2rem, 5vw, 3.2rem); margin: 12px 0; }
+header p { color: #d3deef; margin: 0; }
+.tag { color: #99f6e4; font-weight: bold; letter-spacing: 2px; }
+main { max-width: 1180px; margin: 30px auto; padding: 0 20px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.tarjeta { background: white; border-radius: 16px; padding: 22px; box-shadow: 0 4px 16px #17233c12; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+h2 { font-size: 1.15rem; margin: 0; } p { margin: 0; }
+.escenario { background: #f1f5f9; min-height: 160px; border-radius: 10px; display: flex; align-items: center; justify-content: center; padding: 20px; }
+.degradado { width: 150px; height: 90px; display: grid; place-items: center; color: white; font-weight: bold; border-radius: 8px; background: linear-gradient(135deg, #6366f1, #14b8a6); box-shadow: 0 8px 20px #0003; }
+.redondeado { width: 110px; height: 110px; background: #6366f1; border-radius: 20px; }
+.transformado { width: 80px; height: 80px; display: grid; place-items: center; background: #0f766e; color: white; border-radius: 8px; transform: rotate(25deg); }
+button { cursor: pointer; border: 0; background: #4338ca; color: white; padding: 10px 16px; border-radius: 8px; font: inherit; }
+.efecto { transition: transform .3s, background .3s; }
+.efecto:hover, .efecto:focus-visible, .efecto:active { transform: scale(1.15); background: #0f766e; }
+@keyframes salto { from { transform: translateY(0); } to { transform: translateY(-45px); } }
+.pelota { width: 48px; height: 48px; border-radius: 50%; background: #f59e0b; margin-top: 45px; animation: salto .65s infinite alternate ease-in-out; }
+.rejilla { width: 100%; display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.rejilla span { background: #0f766e; color: white; text-align: center; padding: 12px 0; border-radius: 6px; }
+.rejilla.movil { grid-template-columns: repeat(2, 1fr); }
+pre { background: #17233c; color: #d6f5ee; padding: 14px; border-radius: 8px; overflow-x: auto; font-size: .76rem; margin: auto 0 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+input[type=range] { width: 100%; accent-color: #4338ca; } input[type=color] { vertical-align: middle; } .ayuda { font-size: .85rem; }
+footer { text-align: center; padding: 24px; color: #475569; }
+@media (max-width: 950px) { main { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 600px) { main { grid-template-columns: 1fr; } .rejilla { grid-template-columns: repeat(2, 1fr); } }
+@media (prefers-reduced-motion: reduce) { .pelota { animation-play-state: paused; } .efecto { transition: none; } }
+</style></head>
+<body><header><span class="tag">HTML5 + CSS3</span><h1>Laboratorio CSS3</h1><p>Explora, experimenta y descubre cómo el CSS transforma una página web.</p></header>
+<main><section class="tarjeta"><h2>01 · Degradados y sombras</h2><p>Combina colores y añade profundidad a los elementos.</p><div class="escenario"><div class="degradado" id="degradado">CSS3</div></div><label>Color del degradado <input type="color" id="color" value="#6366f1"></label><pre><code id="codigoColor">.degradado {
+  background: linear-gradient(135deg, #6366f1, #14b8a6);
+  box-shadow: 0 8px 20px #0003;
+}</code></pre></section>
+<section class="tarjeta"><h2>02 · Bordes redondeados</h2><p>Modifica la forma de una caja sin utilizar imágenes.</p><div class="escenario"><div class="redondeado" id="redondeado"></div></div><label for="radio">Radio: <output id="valorRadio">20</output> px</label><input id="radio" type="range" min="0" max="55" value="20"><pre><code id="codigoRadio">.redondeado {
+  border-radius: 20px;
+}</code></pre></section>
+<section class="tarjeta"><h2>03 · Transformaciones</h2><p>Gira un elemento sin modificar el espacio que ocupa.</p><div class="escenario"><div class="transformado" id="transformado">Girar</div></div><label for="giro">Rotación: <output id="valorGiro">25</output>°</label><input id="giro" type="range" min="-180" max="180" value="25"><pre><code id="codigoGiro">.transformado {
+  transform: rotate(25deg);
+}</code></pre></section>
+<section class="tarjeta"><h2>04 · Transiciones y hover</h2><p>Suaviza los cambios de color y tamaño.</p><div class="escenario"><button class="efecto">Pruébame</button></div><p class="ayuda">Pasa el ratón, usa el teclado o pulsa el botón.</p><pre><code>.efecto {
+  transition: transform .3s, background .3s;
+}
+.efecto:hover, .efecto:focus-visible,
+.efecto:active {
+  transform: scale(1.15);
+  background: #0f766e;
+}</code></pre></section>
+<section class="tarjeta"><h2>05 · Animaciones</h2><p>Crea movimiento automático mediante fotogramas clave.</p><div class="escenario"><div class="pelota" id="pelota"></div></div><button id="pausa" aria-pressed="false">Pausar animación</button><pre><code>@keyframes salto {
+  from { transform: translateY(0); }
+  to { transform: translateY(-45px); }
+}
+.pelota {
+  animation: salto .65s infinite alternate ease-in-out;
+}</code></pre></section>
+<section class="tarjeta"><h2>06 · Diseño responsivo</h2><p>Distribuye los elementos en columnas adaptables.</p><div class="escenario"><div class="rejilla" id="rejilla"><span>1</span><span>2</span><span>3</span><span>4</span></div></div><button id="columnas" aria-pressed="false">Simular móvil</button><pre><code>.rejilla {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+@media (max-width: 600px) {
+  .rejilla { grid-template-columns: repeat(2, 1fr); }
+}</code></pre></section></main><footer>Laboratorio CSS3 · Ejemplos prácticos de diseño web</footer><script>// Actualiza los ejemplos y su código al modificar los controles.
+const $ = id => document.getElementById(id);
+$('color').addEventListener('input', e => {
+  const fondo = `linear-gradient(135deg, ${e.target.value}, #14b8a6)`;
+  $('degradado').style.background = fondo;
+  $('codigoColor').textContent = `.degradado {\n  background: ${fondo};\n  box-shadow: 0 8px 20px #0003;\n}`;
+});
+$('radio').addEventListener('input', e => {
+  const valor = e.target.value;
+  $('valorRadio').textContent = valor;
+  $('redondeado').style.borderRadius = `${valor}px`;
+  $('codigoRadio').textContent = `.redondeado {\n  border-radius: ${valor}px;\n}`;
+});
+$('giro').addEventListener('input', e => {
+  const valor = e.target.value;
+  $('valorGiro').textContent = valor;
+  $('transformado').style.transform = `rotate(${valor}deg)`;
+  $('codigoGiro').textContent = `.transformado {\n  transform: rotate(${valor}deg);\n}`;
+});
+let pausada = matchMedia('(prefers-reduced-motion: reduce)').matches;
+function actualizarPausa() {
+  $('pelota').style.animationPlayState = pausada ? 'paused' : 'running';
+  $('pausa').textContent = pausada ? 'Reanudar animación' : 'Pausar animación';
+  $('pausa').setAttribute('aria-pressed', pausada);
+}
+actualizarPausa();
+$('pausa').addEventListener('click', () => { pausada = !pausada; actualizarPausa(); });
+$('columnas').addEventListener('click', () => {
+  const movil = $('rejilla').classList.toggle('movil');
+  $('columnas').textContent = movil ? 'Restaurar distribución' : 'Simular móvil';
+  $('columnas').setAttribute('aria-pressed', movil);
+});
+</script></body></html>
