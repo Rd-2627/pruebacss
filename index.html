@@ -2,17 +2,18 @@
 <html lang="es">
 <head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Laboratorio CSS3</title><link rel="stylesheet" href="estilos.css"></head>
 <body><header><span class="tag">HTML5 + CSS3</span><h1>Laboratorio CSS3</h1><p>Explora, experimenta y descubre cómo el CSS transforma una página web.</p></header>
-<main><section class="tarjeta"><h2>01 · Degradados y sombras</h2><p>Combina colores y añade profundidad a los elementos.</p><div class="escenario"><div class="degradado" id="degradado">CSS3</div></div><label>Color del degradado <input type="color" id="color" value="#6366f1"></label><pre><code id="codigoColor">.degradado {
+<div class="layout"><aside class="panel"><div class="panelhead"><h2>Panel de control</h2><span class="estado">☀ Light Layer</span></div><p>Modifica los valores y observa los resultados en directo.</p><div class="controles">
+<label>Color inicial <input type="color" id="color" value="#6366f1"></label><label>Color final <input type="color" id="color2" value="#14b8a6"></label><label for="sombra">Sombra (px): <output id="v-sombra">20</output><input id="sombra" type="range" min="0" max="40" value="20" step="1"></label><label for="radio">Radio (px): <output id="v-radio">20</output><input id="radio" type="range" min="0" max="55" value="20" step="1"></label><label for="giro">Rotación (°): <output id="v-giro">25</output><input id="giro" type="range" min="-180" max="180" value="25" step="1"></label><label for="escala">Escala: <output id="v-escala">1</output><input id="escala" type="range" min="0.5" max="1.5" value="1" step="0.05"></label><label for="transicion">Transición (s): <output id="v-transicion">0.3</output><input id="transicion" type="range" min="0" max="2" value="0.3" step="0.1"></label><label for="velocidad">Duración animación (s): <output id="v-velocidad">0.65</output><input id="velocidad" type="range" min="0.2" max="3" value="0.65" step="0.05"></label><label>Distribución <select id="vista"><option value="auto">Automática</option><option value="2">Móvil (2 columnas)</option><option value="4">Ordenador (4 columnas)</option></select></label><label>Tema <select id="tema"><option value="light">Light Layer</option><option value="dark">Oscuro</option></select></label><button id="pausa" aria-pressed="false">Pausar animación</button><button id="reset" class="secundario">Restablecer valores</button></div></aside><main><section class="tarjeta"><h2>01 · Degradados y sombras</h2><p>Combina colores y añade profundidad a los elementos.</p><div class="escenario"><div class="degradado" id="degradado">CSS3</div></div><pre><code id="codigoColor">.degradado {
   background: linear-gradient(135deg, #6366f1, #14b8a6);
   box-shadow: 0 8px 20px #0003;
 }</code></pre></section>
-<section class="tarjeta"><h2>02 · Bordes redondeados</h2><p>Modifica la forma de una caja sin utilizar imágenes.</p><div class="escenario"><div class="redondeado" id="redondeado"></div></div><label for="radio">Radio: <output id="valorRadio">20</output> px</label><input id="radio" type="range" min="0" max="55" value="20"><pre><code id="codigoRadio">.redondeado {
+<section class="tarjeta"><h2>02 · Bordes redondeados</h2><p>Modifica la forma de una caja sin utilizar imágenes.</p><div class="escenario"><div class="redondeado" id="redondeado"></div></div><pre><code id="codigoRadio">.redondeado {
   border-radius: 20px;
 }</code></pre></section>
-<section class="tarjeta"><h2>03 · Transformaciones</h2><p>Gira un elemento sin modificar el espacio que ocupa.</p><div class="escenario"><div class="transformado" id="transformado">Girar</div></div><label for="giro">Rotación: <output id="valorGiro">25</output>°</label><input id="giro" type="range" min="-180" max="180" value="25"><pre><code id="codigoGiro">.transformado {
+<section class="tarjeta"><h2>03 · Transformaciones</h2><p>Gira un elemento sin modificar el espacio que ocupa.</p><div class="escenario"><div class="transformado" id="transformado">Girar</div></div><pre><code id="codigoGiro">.transformado {
   transform: rotate(25deg);
 }</code></pre></section>
-<section class="tarjeta"><h2>04 · Transiciones y hover</h2><p>Suaviza los cambios de color y tamaño.</p><div class="escenario"><button class="efecto">Pruébame</button></div><p class="ayuda">Pasa el ratón, usa el teclado o pulsa el botón.</p><pre><code>.efecto {
+<section class="tarjeta"><h2>04 · Transiciones y hover</h2><p>Suaviza los cambios de color y tamaño.</p><div class="escenario"><button class="efecto">Pruébame</button></div><p class="ayuda">Pasa el ratón, usa el teclado o pulsa el botón.</p><pre><code id="codigoHover">.efecto {
   transition: transform .3s, background .3s;
 }
 .efecto:hover, .efecto:focus-visible,
@@ -20,18 +21,18 @@
   transform: scale(1.15);
   background: #0f766e;
 }</code></pre></section>
-<section class="tarjeta"><h2>05 · Animaciones</h2><p>Crea movimiento automático mediante fotogramas clave.</p><div class="escenario"><div class="pelota" id="pelota"></div></div><button id="pausa" aria-pressed="false">Pausar animación</button><pre><code>@keyframes salto {
+<section class="tarjeta"><h2>05 · Animaciones</h2><p>Crea movimiento automático mediante fotogramas clave.</p><div class="escenario"><div class="pelota" id="pelota"></div></div><pre><code id="codigoAnim">@keyframes salto {
   from { transform: translateY(0); }
   to { transform: translateY(-45px); }
 }
 .pelota {
   animation: salto .65s infinite alternate ease-in-out;
 }</code></pre></section>
-<section class="tarjeta"><h2>06 · Diseño responsivo</h2><p>Distribuye los elementos en columnas adaptables.</p><div class="escenario"><div class="rejilla" id="rejilla"><span>1</span><span>2</span><span>3</span><span>4</span></div></div><button id="columnas" aria-pressed="false">Simular móvil</button><pre><code>.rejilla {
+<section class="tarjeta"><h2>06 · Diseño responsivo</h2><p>Distribuye los elementos en columnas adaptables.</p><div class="escenario"><div class="rejilla" id="rejilla"><span>1</span><span>2</span><span>3</span><span>4</span></div></div><pre><code id="codigoGrid">.rejilla {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   gap: 8px;
 }
 @media (max-width: 600px) {
   .rejilla { grid-template-columns: repeat(2, 1fr); }
-}</code></pre></section></main><footer>Laboratorio CSS3 · Ejemplos prácticos de diseño web</footer><script src="script.js"></script></body></html>
+}</code></pre></section></main></div><footer>Laboratorio CSS3 · Ejemplos prácticos de diseño web</footer><script src="script.js"></script></body></html>
